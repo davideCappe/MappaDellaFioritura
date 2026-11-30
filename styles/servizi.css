@@ -51,7 +51,7 @@
 
 .services-index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 920px;
   margin: 0 auto 34px;
   border-top: 1px solid var(--about-rule);
@@ -177,37 +177,42 @@
   margin-bottom: 0;
 }
 
-.age-bands {
+.service-audience-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 24px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto 30px;
 }
 
-.age-band {
-  padding: 16px;
+.service-audience {
+  padding: 20px;
   border: 1px solid color-mix(in srgb, var(--sage) 28%, transparent);
   background: rgba(255, 252, 249, 0.58);
 }
 
-.service-section-heading .age-band h4 {
-  margin: 0 0 8px;
+.service-audience h3 {
+  margin: 0 0 10px;
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.05rem;
+  font-size: 1.35rem;
   line-height: 1.25;
 }
 
-.age-band h4 span {
-  display: block;
-  margin-top: 3px;
-  color: var(--terracotta);
+.service-audience p {
+  margin: 0;
+  color: var(--about-text);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
-.service-section-heading .age-band p {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.55;
+.service-options-title {
+  margin: 0 0 18px;
+  color: var(--sage-deep);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  text-align: center;
 }
 
 .offer-grid {
@@ -216,8 +221,7 @@
   gap: 16px;
 }
 
-.service-section > .offer-grid,
-.service-section > .integrated-options {
+.service-section > .offer-grid {
   width: 100%;
 }
 
@@ -311,15 +315,6 @@
   background: linear-gradient(to right, #008c45 0 33.333%, #ffffff 33.333% 66.666%, #cd212a 66.666%);
 }
 
-.integrated-options {
-  display: grid;
-  gap: 28px;
-}
-
-.service-section-integrated .service-section-heading {
-  max-width: 760px;
-}
-
 /* Alterna posizione e atmosfera cromatica, come le card della home. */
 .service-section:nth-child(1) {
   border-radius: var(--radius-card);
@@ -332,36 +327,8 @@
 }
 
 .service-section:nth-child(3) {
-  border-radius: var(--radius-card);
-  background: linear-gradient(135deg, rgba(230, 239, 242, 0.7), rgba(255, 252, 249, 0.52));
-}
-
-.service-section:nth-child(4) {
-  border-radius: var(--radius-card);
   background: linear-gradient(135deg, rgba(252, 240, 213, 0.7), rgba(255, 252, 249, 0.52));
-}
-
-.service-section:nth-child(5) {
   border-radius: var(--radius-card);
-  background: linear-gradient(135deg, rgba(248, 226, 217, 0.64), rgba(255, 252, 249, 0.52));
-}
-
-.integrated-option {
-  padding-top: 24px;
-  border-top: 1px solid var(--about-rule);
-}
-
-.integrated-option > h3 {
-  margin: 0 0 8px;
-  color: var(--sage-deep);
-  font-size: 1.1rem;
-}
-
-.integrated-option > p {
-  margin: 0 0 18px;
-  color: var(--about-text);
-  font-size: 0.94rem;
-  line-height: 1.65;
 }
 
 .services-section-heading {
@@ -371,7 +338,8 @@
 
 .services-section-heading h2,
 .services-path h2,
-.services-contact h2 {
+.services-contact h2,
+.services-faq h2 {
   margin: 0;
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -514,6 +482,95 @@
   box-shadow: 0 8px 16px var(--about-cta-shadow);
 }
 
+.services-faq {
+  max-width: 920px;
+  margin: 30px auto 0;
+  padding: clamp(34px, 5vw, 52px) clamp(8px, 2vw, 20px);
+  border-top: 1px solid var(--about-rule);
+  text-align: center;
+}
+
+.services-faq .services-kicker {
+  margin-bottom: 10px;
+}
+
+.services-faq h2 {
+  margin-bottom: 26px;
+}
+
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 1px solid var(--about-rule);
+  border-bottom: 1px solid var(--about-rule);
+  text-align: left;
+}
+
+.faq-item + .faq-item {
+  border-top: 1px solid var(--about-rule);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 64px;
+  padding: 18px 4px;
+  color: var(--sage-deep);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  flex: 0 0 auto;
+  color: var(--terracotta);
+  content: "+";
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.faq-item[open] > summary::after {
+  content: "−";
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid var(--about-focus);
+  outline-offset: 3px;
+}
+
+.faq-answer {
+  padding: 0 36px 20px 4px;
+  color: var(--about-text);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-answer p + p {
+  margin-top: 12px;
+}
+
+.faq-answer a {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.faq-answer a:hover {
+  color: var(--sage-deep);
+}
+
 @media (max-width: 760px) {
   .services-intro {
     padding-top: 20px;
@@ -544,9 +601,8 @@
     padding: 20px 16px 36px;
   }
 
-  .service-section > .offer-grid,
-  .service-section > .integrated-options,
-  .service-section-integrated .service-section-heading {
+  .service-audience-grid,
+  .service-section > .offer-grid {
     grid-column: auto;
   }
 
@@ -609,8 +665,9 @@
   }
 
   .service-section:not([open]) .service-section-heading,
-  .service-section:not([open]) > .offer-grid,
-  .service-section:not([open]) > .integrated-options {
+  .service-section:not([open]) > .service-audience-grid,
+  .service-section:not([open]) > .service-options-title,
+  .service-section:not([open]) > .offer-grid {
     display: none;
   }
 
@@ -620,9 +677,9 @@
     display: none;
   }
 
+  .service-audience-grid,
   .offer-grid,
-  .offer-grid-two,
-  .age-bands {
+  .offer-grid-two {
     grid-template-columns: 1fr;
   }
 
@@ -662,5 +719,21 @@
     margin-top: 26px;
     margin-bottom: 24px;
     padding: 36px 22px;
+  }
+
+  .services-faq {
+    margin-top: 26px;
+    padding: 32px 14px;
+  }
+
+  .faq-item summary {
+    gap: 12px;
+    padding: 16px 2px;
+    font-size: 0.9rem;
+  }
+
+  .faq-answer {
+    padding: 0 28px 18px 2px;
+    font-size: 0.88rem;
   }
 }
