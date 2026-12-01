@@ -22,12 +22,20 @@
 }
 
 .services-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin: 0 0 12px;
+  padding: 6px 12px 5px;
+  border: 1px solid rgba(200, 109, 81, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 248, 243, 0.72);
   color: var(--terracotta);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  box-shadow: 0 7px 16px rgba(101, 76, 62, 0.05);
 }
 
 .services-intro h1 {
@@ -147,7 +155,11 @@
 }
 
 .service-section-heading h2 {
-  margin: 0 0 16px;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 4px 20px 10px;
   scroll-margin-top: 112px;
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -155,6 +167,19 @@
   font-style: italic;
   font-weight: 600;
   line-height: 1;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.58);
+}
+
+.service-section-heading h2::after {
+  content: '';
+  position: absolute;
+  right: 20%;
+  bottom: 0;
+  left: 20%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+  opacity: 0.78;
 }
 
 .service-section-heading h3 {
@@ -193,6 +218,8 @@
 
 .service-audience h3 {
   margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(200, 109, 81, 0.25);
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.35rem;
@@ -207,7 +234,10 @@
 }
 
 .service-options-title {
-  margin: 0 0 18px;
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 7px 16px 8px;
+  border-bottom: 2px solid rgba(200, 109, 81, 0.42);
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
@@ -246,9 +276,13 @@
 }
 
 .offer-card h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(200, 109, 81, 0.24);
   color: var(--sage-deep);
-  font-size: 1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -340,6 +374,7 @@
 .services-path h2,
 .services-contact h2,
 .services-faq h2 {
+  position: relative;
   margin: 0;
   color: var(--sage-deep);
   font-family: 'Cormorant Garamond', Georgia, serif;
